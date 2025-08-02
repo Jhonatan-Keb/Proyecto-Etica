@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Código de Ética Profesional</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        h1 {
+            font-size: 2.5em;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .info-item {
+            background: rgba(103, 126, 234, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        h2 {
+            color: #2c3e50;
+            font-size: 2em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .principios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .principio {
+            background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .principio:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(103, 126, 234, 0.3);
+        }
+
+        .principio h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .normas-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .category {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 25px;
+            border-radius: 15px;
+            border-top: 4px solid #764ba2;
+        }
+
+        .category h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+
+        .category ul {
+            list-style: none;
+        }
+
+        .category li {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .category li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .compromiso-final {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 40px;
+            border-radius: 20px;
+            margin-top: 30px;
+        }
+
+        .firma-section {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .firma-box {
+            background: rgba(255, 255, 255, 0.9);
+            color: #2c3e50;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-style: italic;
+            font-size: 1.1em;
+        }
+
+        .fecha {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px 20px;
+            border-radius: 25px;
+            display: inline-block;
+            margin-top: 20px;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .floating-element {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+            }
+        }
+
+        .interactive-button {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            margin: 10px;
+        }
+
+        .interactive-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(103, 126, 234, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            .section {
+                padding: 20px;
+            }
+            
+            .principios-grid,
+            .normas-categories {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-elements">
+        <div class="floating-element" style="left: 10%; width: 20px; height: 20px; animation-delay: 0s;"></div>
+        <div class="floating-element" style="left: 20%; width: 30px; height: 30px; animation-delay: 2s;"></div>
+        <div class="floating-element" style="left: 30%; width: 25px; height: 25px; animation-delay: 4s;"></div>
+        <div class="floating-element" style="left: 40%; width: 15px; height: 15px; animation-delay: 6s;"></div>
+        <div class="floating-element" style="left: 50%; width: 35px; height: 35px; animation-delay: 8s;"></div>
+        <div class="floating-element" style="left: 60%; width: 20px; height: 20px; animation-delay: 10s;"></div>
+        <div class="floating-element" style="left: 70%; width: 25px; height: 25px; animation-delay: 12s;"></div>
+        <div class="floating-element" style="left: 80%; width: 30px; height: 30px; animation-delay: 14s;"></div>
+        <div class="floating-element" style="left: 90%; width: 15px; height: 15px; animation-delay: 16s;"></div>
+    </div>
+
+    <div class="container">
+        <header class="header">
+            <h1><img src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f4bb.svg" alt="Computer" style="width: 50px; height: 50px; vertical-align: middle; margin-right: 15px;"> Mi Código de Ética Profesional</h1>
+            <p style="font-size: 1.3em; color: #666; margin-bottom: 20px;">
+                Compromiso como futuro Ingeniero en Software y Profesional Digital
+            </p>
+            
+            <div class="info-grid">
+                <div class="info-item">
+                    <strong><img src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f464.svg" alt="Estudiante" style="width: 20px; height: 20px; vertical-align: middle; margin-right: 8px;"> Estudiantes:</strong><br>
+                    Jhonatan Keb y Luis Vera
+                </div>
+                <div class="info-item">
+                    <strong><img src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f393.svg" alt="Carrera" style="width: 20px; height: 20px; vertical-align: middle; margin-right: 8px;"> Carrera:</strong><br>
+                    Ingeniería en Software
+                </div>
+                <div class="info-item">
+                    <strong><img src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f4da.svg" alt="Semestre" style="width: 20px; height: 20px; vertical-align: middle; margin-right: 8px;"> Semestre:</strong><br>
+                    3er Cuatrimestre - Grupo B
+                </div>
+                <div class="info-item">
+                    <strong><img src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f468-200d-1f3eb.svg" alt="Docente" style="width: 20px; height: 20px; vertical-align: middle; margin-right: 8px;"> Docente:</strong><br>
+                    Laura Espadas Herrera
+                </div>
+            </div>
+        </header>
+
+        <section class="section">
+            <h2>
+                <div class="icon"><img src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f4cb.svg" alt="Introducción" style="width: 24px; height: 24px;"></div>
+                Introducción
+            </h2>
+            <p style="font-size: 1.1em; text-align: justify; margin-bottom: 20px;">
+                Un <strong>código de ética profesional</strong> es un conjunto de principios, valores y normas que guían la conducta de un profesional en el ejercicio de su carrera. Representa un compromiso personal y social que define cómo actuaremos ante situaciones complejas, dilemas morales y decisiones que impacten a otros.
+            </p>
+            <p style="font-size: 1.1em; text-align: justify; margin-bottom: 20px;">
+                En el campo de la <strong>ingeniería en software y los negocios digitales</strong>, tener un código de ética es fundamental debido al impacto que nuestro trabajo tiene en la sociedad. Desarrollamos sistemas que manejan información personal, creamos algoritmos que toman decisiones automatizadas, y diseñamos tecnologías que pueden transformar industrias completas.
+            </p>
+            <p style="font-size: 1.1em; text-align: justify;">
+                La finalidad de este código personal es establecer un <strong>marco de referencia ético</strong> que me guíe en mi desarrollo profesional, asegurando que mis decisiones y acciones contribuyan positivamente al bienestar de la sociedad, respeten los derechos humanos, y promuevan el uso responsable de la tecnología en la era digital.
+            </p>
+        </section>
+
+        <section class="section">
+            <h2>
+                <div class="icon"><img src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/2b50.svg" alt="Principios" style="width: 24px; height: 24px;"></div>
+                Principios Éticos Fundamentales
+            </h2>
+            <div class="principios-grid">
+                <div class="principio">
+                    <h3><img src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f512.svg" alt="Integridad" style="width: 24px; height: 24px; vertical-align: middle; margin-right: 10px;"> Integridad</h3>
+                    <p>Actuar con honestidad, transparencia y coherencia entre nuestros valores y acciones. Ser veraz en todas nuestras interacciones profesionales y personales.</p>
+                </div>
+                
+                <div class="principio">
+                    <h3><img src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f4ca.svg" alt="Responsabilidad" style="width: 24px; height: 24px; vertical-align: middle; margin-right: 10px;"> Responsabilidad</h3>
+                    <p>Asumir las consecuencias de nuestras decisiones técnicas y profesionales, reconociendo el impacto que pueden tener en usuarios, clientes y la sociedad.</p>
+                </div>
+                
+                <div class="principio">
+                    <h3><img src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f6e1.svg" alt="Confidencialidad" style="width: 24px; height: 24px; vertical-align: middle; margin-right: 10px;"> Confidencialidad</h3>
+                    <p>Proteger la información sensible de clientes, usuarios y organizaciones, garantizando la privacidad y seguridad de los datos bajo nuestra responsabilidad.</p>
+                </div>
+                
+                <div class="principio">
+                    <h3><img src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f91d.svg" alt="Respeto" style="width: 24px; height: 24px; vertical-align: middle; margin-right: 10px;"> Respeto</h3>
+                    <p>Valorar la dignidad, diversidad y derechos de todas las personas, promoviendo un ambiente inclusivo y libre de discriminación.</p>
+                </div>
+                
+                <div class="principio">
+                    <h3><img src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f4a1.svg" alt="Innovación" style="width: 24px; height: 24px; vertical-align: middle; margin-right: 10px;"> Innovación Responsable</h3>
+                    <p>Desarrollar tecnología que beneficie a la humanidad, considerando las implicaciones éticas, sociales y ambientales de nuestras creaciones.</p>
+                </div>
+                
+                <div class="principio">
+                    <h3><img src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f3af.svg" alt="Calidad" style="width: 24px; height: 24px; vertical-align: middle; margin-right: 10px;"> Compromiso con la Calidad</h3>
+                    <p>Entregar trabajo de excelencia, siguiendo las mejores prácticas y estándares de la industria para garantizar productos confiables y seguros.</p>
+                </div>
+                
+                <div class="principio">
+                    <h3><img src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f4da.svg" alt="Aprendizaje" style="width: 24px; height: 24px; vertical-align: middle; margin-right: 10px;"> Aprendizaje Continuo</h3>
+                    <p>Mantenernos actualizado con las nuevas tecnologías, metodologías y tendencias éticas en el campo de la ingeniería de software.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>
+                <div class="icon"><img src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f4cb.svg" alt="Normas" style="width: 24px; height: 24px;"></div>
+                Normas de Conducta Profesional
+            </h2>
+            <div class="normas-categories">
+                <div class="category">
+                    <h3><img src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f464.svg" alt="Personal" style="width: 24px; height: 24px; vertical-align: middle; margin-right: 10px;"> Conducta Personal</h3>
+                    <ul>
+                        <li>Mantener altos estándares de profesionalismo en todas las interacciones</li>
+                        <li>Comunicarse de manera clara, respetuosa y constructiva</li>
+                        <li>Reconocer nuestras limitaciones y buscar ayuda cuando sea necesario</li>
+                        <li>Evitar conflictos de interés y declararlos cuando existan</li>
+                        <li>Cumplir con nuestros compromisos y plazos establecidos</li>
+                    </ul>
+                </div>
+                
+                <div class="category">
+                    <h3><img src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f91d.svg" alt="Colegas" style="width: 24px; height: 24px; vertical-align: middle; margin-right: 10px;"> Conducta con Colegas</h3>
+                    <ul>
+                        <li>Fomentar un ambiente de colaboración y trabajo en equipo</li>
+                        <li>Compartir conocimientos y experiencias para el crecimiento mutuo</li>
+                        <li>Dar crédito adecuado a las contribuciones de otros</li>
+                        <li>Resolver conflictos de manera profesional y constructiva</li>
+                        <li>Mentorear a colegas junior y promover su desarrollo</li>
+                    </ul>
+                </div>
+                
+                <div class="category">
+                    <h3><img src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f465.svg" alt="Clientes" style="width: 24px; height: 24px; vertical-align: middle; margin-right: 10px;"> Conducta con Clientes/Usuarios</h3>
+                    <ul>
+                        <li>Priorizar las necesidades y bienestar de los usuarios finales</li>
+                        <li>Comunicar claramente capacidades, limitaciones y riesgos</li>
+                        <li>Proteger la privacidad y seguridad de los datos personales</li>
+                        <li>Diseñar interfaces accesibles e inclusivas</li>
+                        <li>Ser transparente sobre el funcionamiento de algoritmos y sistemas</li>
+                    </ul>
+                </div>
+                
+                <div class="category">
+                    <h3><img src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f4bb.svg" alt="Tecnología" style="width: 24px; height: 24px; vertical-align: middle; margin-right: 10px;"> Uso Ético de Tecnología</h3>
+                    <ul>
+                        <li>Rechazar el desarrollo de software malicioso o dañino</li>
+                        <li>Implementar medidas de seguridad robustas en todos los proyectos</li>
+                        <li>Usar la IA de manera ética, evitando sesgos y discriminación</li>
+                        <li>Respetar licencias de software y derechos de propiedad intelectual</li>
+                        <li>Considerar el impacto ambiental de las soluciones tecnológicas</li>
+                    </ul>
+                </div>
+                
+                <div class="category">
+                    <h3><img src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/2696.svg" alt="Ley" style="width: 24px; height: 24px; vertical-align: middle; margin-right: 10px;"> Conducta ante la Ley</h3>
+                    <ul>
+                        <li>Cumplir estrictamente con todas las leyes y regulaciones aplicables</li>
+                        <li>Reportar actividades ilegales o antiéticas que observemos</li>
+                        <li>Mantenernos informados sobre regulaciones de protección de datos</li>
+                        <li>Rechazar participar en actividades fraudulentas o de plagio</li>
+                        <li>Cooperar con investigaciones legítimas y auditorías</li>
+                    </ul>
+                </div>
+                
+                <div class="category">
+                    <h3><img src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f331.svg" alt="Sostenibilidad" style="width: 24px; height: 24px; vertical-align: middle; margin-right: 10px;"> Sostenibilidad y Responsabilidad Social</h3>
+                    <ul>
+                        <li>Desarrollar soluciones que promuevan la sostenibilidad ambiental</li>
+                        <li>Considerar el impacto social de nuestros proyectos tecnológicos</li>
+                        <li>Promover la inclusión digital y reducir la brecha tecnológica</li>
+                        <li>Participar en iniciativas de responsabilidad social corporativa</li>
+                        <li>Educar sobre el uso responsable de la tecnología</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>
+                <div class="icon"><img src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/26a1.svg" alt="Especiales" style="width: 24px; height: 24px;"></div>
+                Cláusulas Especiales
+            </h2>
+            <div style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); padding: 25px; border-radius: 15px; border-left: 5px solid #764ba2;">
+                <h3 style="color: #2c3e50; margin-bottom: 15px;"><img src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f916.svg" alt="IA" style="width: 24px; height: 24px; vertical-align: middle; margin-right: 10px;"> Uso Responsable de Inteligencia Artificial</h3>
+                <p style="margin-bottom: 15px;">
+                    Nos comprometemos a utilizar herramientas de IA como asistentes para potenciar nuestra creatividad y productividad, pero siempre manteniendo nuestro criterio profesional, verificando resultados, y asegurándonos de entender completamente el código y soluciones que implementamos.
+                </p>
+                
+                <h3 style="color: #2c3e50; margin-bottom: 15px;"><img src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f310.svg" alt="Accesibilidad" style="width: 24px; height: 24px; vertical-align: middle; margin-right: 10px;"> Compromiso con la Accesibilidad Digital</h3>
+                <p style="margin-bottom: 15px;">
+                    Todos nuestros desarrollos seguirán estándares de accesibilidad web (WCAG) para garantizar que las personas con discapacidades puedan usar efectivamente las aplicaciones que creamos.
+                </p>
+                
+                <h3 style="color: #2c3e50; margin-bottom: 15px;"><img src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f4ca.svg" alt="Algoritmos" style="width: 24px; height: 24px; vertical-align: middle; margin-right: 10px;"> Transparencia en Algoritmos</h3>
+                <p>
+                    Cuando desarrollamos sistemas que tomen decisiones automatizadas que afecten a personas, nos comprometemos a documentar claramente cómo funcionan estos algoritmos y a implementar mecanismos de explicabilidad cuando sea posible.
+                </p>
+            </div>
+        </section>
+
+        <div class="compromiso-final">
+            <h2 style="color: white; margin-bottom: 30px;">
+                <img src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/270d.svg" alt="Firma" style="width: 40px; height: 40px; vertical-align: middle; margin-right: 15px;"> Compromiso Final
+            </h2>
+            <div class="firma-section">
+                <p style="font-size: 1.2em; margin-bottom: 20px;">
+                    "Nosotros, <strong>Jhonatan, Luis y José</strong>, nos comprometemos solemnemente a cumplir con los principios y normas establecidas en este Código de Ética como parte de nuestra formación académica y nuestro futuro ejercicio profesional en el campo de la Ingeniería en Software y los Negocios Digitales."
+                </p>
+                <p style="font-size: 1.1em; margin-bottom: 20px;">
+                    "Reconocemos que este compromiso trasciende nuestro desarrollo profesional individual y contribuye al bienestar de la sociedad, al avance ético de la tecnología, y al fortalecimiento de la confianza pública en nuestra profesión."
+                </p>
+                <p style="font-size: 1.1em;">
+                    "Nos comprometemos a revisar y actualizar estos principios regularmente, adaptándolos a los nuevos desafíos éticos que surjan en el dinámico campo de la tecnología."
+                </p>
+                 <div class="firma-box">
+    <p><strong>Firma Digital:</strong></p>
+    <div class="firma-box"> 
+    <div style="display: flex; justify-content: center; gap: 20px; align-items: center;">
+        <img src="JhonyFirma.png" alt="Jhonatan" style="height: 80px;">
+        <img src="LuisiFirma.png" alt="Luis" style="height: 80px;">
+    </div>
+</div>
+
+</div>
+
+        </div>
+    </div>
+    <script>
+        // Animación de entrada suave para las secciones
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        });
+
+        document.querySelectorAll('.section').forEach((section) => {
+            observer.observe(section);
+        });
+
+        // Efecto hover interactivo para principios
+        document.querySelectorAll('.principio').forEach((principio) => {
+            principio.addEventListener('mouseenter', () => {
+                principio.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+                principio.style.color = 'white';
+            });
+            
+            principio.addEventListener('mouseleave', () => {
+                principio.style.background = 'linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%)';
+                principio.style.color = '#333';
+            });
+        });
+    </script>
+</body>
+</html>
